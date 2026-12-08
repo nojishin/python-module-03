@@ -12,23 +12,20 @@ def parse_scores(args: list[str]) -> list[int]:
 
 
 def print_stats(scores: list[int]) -> None:
-    players = len(scores)
-    print(f"Total players: {players}")
+    count = len(scores)
     total = sum(scores)
-    print(f"Total score: {total}")
+    high = max(scores)
+    low = min(scores)
 
+    print(f"Total players: {count}")
+    print(f"Total score: {total}")
     try:
-        average = total / players
-        print(f"Average score: {average}")
+        print(f"Average score: {total / count}")
     except OverflowError:
         print("Average score: too large to compute")
-
-    high = max(scores)
     print(f"High score: {high}")
-    low = min(scores)
     print(f"Low score: {low}")
-    score_range = high - low
-    print(f"Score range: {score_range}")
+    print(f"Score range: {high - low}")
 
 
 def main() -> None:
