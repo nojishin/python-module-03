@@ -1,5 +1,8 @@
 import math
 
+Coords = tuple[float, float, float]
+CENTER = (0.0, 0.0, 0.0)
+
 
 def to_float(param: str) -> float:
     try:
@@ -9,7 +12,7 @@ def to_float(param: str) -> float:
         raise ValueError(msg) from e
 
 
-def parse_coords(text: str) -> tuple[float, float, float]:
+def parse_coords(text: str) -> Coords:
     try:
         x, y, z = text.split(",")
     except ValueError as e:
@@ -18,7 +21,7 @@ def parse_coords(text: str) -> tuple[float, float, float]:
     return (to_float(x), to_float(y), to_float(z))
 
 
-def get_player_pos() -> tuple[float, float, float]:
+def get_player_pos() -> Coords:
     while True:
         text = input("Enter new coordinates as floats in format 'x,y,z': ")
         try:
@@ -28,8 +31,8 @@ def get_player_pos() -> tuple[float, float, float]:
 
 
 def distance(
-    a: tuple[float, float, float],
-    b: tuple[float, float, float],
+    a: Coords,
+    b: Coords,
 ) -> float:
     ax, ay, az = a
     bx, by, bz = b
@@ -45,7 +48,7 @@ def main() -> None:
     first_pos = get_player_pos()
     print(f"Got a first tuple: {first_pos}")
     print(f"It includes: X={first_pos[0]}, Y={first_pos[1]}, Z={first_pos[2]}")
-    print(f"Distance to center: {distance(first_pos, (0, 0, 0)):.4f}")
+    print(f"Distance to center: {distance(first_pos, CENTER):.4f}")
     print()
 
     print("Get a second set of coordinates")
