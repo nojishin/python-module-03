@@ -25,6 +25,7 @@ ignore = [
     "T201", # intentional CLI output, not debug leftovers
     "D", # docstrings not required by the subject
     "INP001", # exercise dirs are standalone scripts, no __init__.py
+    "S311", # subject requires random; no security use
 ]
 unfixable = [
     "F401", # unused import
