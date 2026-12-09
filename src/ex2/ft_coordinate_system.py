@@ -1,7 +1,7 @@
 import math
 
 Coords = tuple[float, float, float]
-CENTER = (0.0, 0.0, 0.0)
+CENTER: Coords = (0.0, 0.0, 0.0)
 
 
 def to_float(param: str) -> float:
@@ -30,19 +30,16 @@ def get_player_pos() -> Coords:
             print(e)
 
 
-def distance(
-    p1: Coords,
-    p2: Coords,
-) -> float:
+def distance(p1: Coords, p2: Coords) -> float:
     x1, y1, z1 = p1
     x2, y2, z2 = p2
 
     return math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2 + (z2 - z1) ** 2)
 
 
-def print_distance(label: str, a: Coords, b: Coords) -> None:
+def print_distance(label: str, p1: Coords, p2: Coords) -> None:
     try:
-        dist = distance(a, b)
+        dist = distance(p1, p2)
     except OverflowError:
         print(f"{label}: too large to compute")
         return
@@ -71,4 +68,8 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (EOFError, KeyboardInterrupt):
+        print()
+        print("Input cancelled.")
