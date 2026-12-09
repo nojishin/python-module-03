@@ -31,13 +31,13 @@ def get_player_pos() -> Coords:
 
 
 def distance(
-    a: Coords,
-    b: Coords,
+    p1: Coords,
+    p2: Coords,
 ) -> float:
-    ax, ay, az = a
-    bx, by, bz = b
+    x1, y1, z1 = p1
+    x2, y2, z2 = p2
 
-    return math.sqrt((bx - ax) ** 2 + (by - ay) ** 2 + (bz - az) ** 2)
+    return math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2 + (z2 - z1) ** 2)
 
 
 def print_distance(label: str, a: Coords, b: Coords) -> None:
@@ -56,7 +56,8 @@ def main() -> None:
     print("Get a first set of coordinates")
     first_pos = get_player_pos()
     print(f"Got a first tuple: {first_pos}")
-    print(f"It includes: X={first_pos[0]}, Y={first_pos[1]}, Z={first_pos[2]}")
+    x1, y1, z1 = first_pos
+    print(f"It includes: X={x1}, Y={y1}, Z={z1}")
     print_distance("Distance to center", first_pos, CENTER)
     print()
 
