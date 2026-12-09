@@ -40,6 +40,15 @@ def distance(
     return math.sqrt((bx - ax) ** 2 + (by - ay) ** 2 + (bz - az) ** 2)
 
 
+def print_distance(label: str, a: Coords, b: Coords) -> None:
+    try:
+        dist = distance(a, b)
+    except OverflowError:
+        print(f"{label}: too large to compute")
+        return
+    print(f"{label}: {round(dist, 4)}")
+
+
 def main() -> None:
     print("=== Game Coordinate System ===")
     print()
@@ -48,14 +57,15 @@ def main() -> None:
     first_pos = get_player_pos()
     print(f"Got a first tuple: {first_pos}")
     print(f"It includes: X={first_pos[0]}, Y={first_pos[1]}, Z={first_pos[2]}")
-    print(f"Distance to center: {distance(first_pos, CENTER):.4f}")
+    print_distance("Distance to center", first_pos, CENTER)
     print()
 
     print("Get a second set of coordinates")
     second_pos = get_player_pos()
-    print(
-        "Distance between the 2 sets of coordinates: "
-        f"{distance(first_pos, second_pos):.4f}",
+    print_distance(
+        "Distance between the 2 sets of coordinates",
+        first_pos,
+        second_pos,
     )
 
 
