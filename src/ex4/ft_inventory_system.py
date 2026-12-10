@@ -1,5 +1,7 @@
 import sys
 
+Inventory = dict[str, int]
+
 
 def parse_item(arg: str) -> tuple[str, int]:
     name, sep, raw_quantity = arg.partition(":")
@@ -21,8 +23,8 @@ def parse_item(arg: str) -> tuple[str, int]:
     return name, quantity
 
 
-def parse_inventory(args: list[str]) -> dict[str, int]:
-    inventory: dict[str, int] = {}
+def parse_inventory(args: list[str]) -> Inventory:
+    inventory: Inventory = {}
     for arg in args:
         try:
             name, quantity = parse_item(arg)
@@ -36,7 +38,7 @@ def parse_inventory(args: list[str]) -> dict[str, int]:
     return inventory
 
 
-def most_abundant(inventory: dict[str, int]) -> str:
+def most_abundant(inventory: Inventory) -> str:
     names = list(inventory.keys())
     most = names[0]
     for name in names[1:]:
@@ -45,7 +47,7 @@ def most_abundant(inventory: dict[str, int]) -> str:
     return most
 
 
-def least_abundant(inventory: dict[str, int]) -> str:
+def least_abundant(inventory: Inventory) -> str:
     names = list(inventory.keys())
     least = names[0]
     for name in names[1:]:
@@ -60,9 +62,7 @@ def main() -> None:
     print(f"Got inventory: {inventory}")
     print(f"Item list: {list(inventory.keys())}")
     total = sum(inventory.values())
-    print(
-        f"Total quantity of the {len(inventory)} items: {total}",
-    )
+    print(f"Total quantity of the {len(inventory)} items: {total}")
 
     for name in inventory:
         percent = round(inventory[name] / total * 100, 1)
